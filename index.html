@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SLOVO</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section id="screen-home" class="screen active">
+        <h1 class="title">SLOVO</h1>
+        <div class="stack">
+          <button id="go-online" class="btn btn-lg btn-green">ОНЛАЙН</button>
+          <button id="go-offline" class="btn btn-lg btn-red">ОФЛАЙН</button>
+        </div>
+      </section>
+
+      <section id="screen-offline-setup" class="screen">
+        <h2>Офлайн режим</h2>
+        <div class="card stack">
+          <label>Имя 1-го игрока <input id="offline-p1" type="text" maxlength="20" /></label>
+          <label>Имя 2-го игрока <input id="offline-p2" type="text" maxlength="20" /></label>
+          <button id="offline-start" class="btn btn-green">НАЧАТЬ ИГРУ</button>
+          <button class="btn btn-light back-home">Назад</button>
+        </div>
+      </section>
+
+      <section id="screen-offline-game" class="screen">
+        <h2>Офлайн игра</h2>
+        <div class="card stack">
+          <button id="offline-new-word" class="btn btn-primary">НОВОЕ СЛОВО</button>
+          <div class="letters">
+            <div class="letter-box"><span>НАЧАЛО</span><strong id="offline-start-letter">—</strong></div>
+            <div class="letter-box"><span>КОНЕЦ</span><strong id="offline-end-letter">—</strong></div>
+          </div>
+          <div class="player-actions">
+            <button id="offline-score-p1" class="btn btn-outline"></button>
+            <button id="offline-score-p2" class="btn btn-outline"></button>
+          </div>
+          <p id="offline-score-line" class="score-line"></p>
+          <button class="btn btn-light back-home">В меню</button>
+        </div>
+      </section>
+
+      <section id="screen-online-join" class="screen">
+        <h2>Онлайн режим</h2>
+        <div class="card stack">
+          <label>Введите имя <input id="online-name" type="text" maxlength="20" /></label>
+          <button id="online-ready" class="btn btn-green">ГОТОВ</button>
+          <p id="online-status" class="muted"></p>
+          <button class="btn btn-light back-home">Назад</button>
+        </div>
+      </section>
+
+      <section id="screen-online-game" class="screen">
+        <h2>Онлайн игра</h2>
+        <div class="card stack">
+          <p id="online-player-names" class="muted"></p>
+          <p id="online-score-line" class="score-line"></p>
+          <button id="online-new-word" class="btn btn-primary">НОВОЕ СЛОВО</button>
+          <div class="letters">
+            <div class="letter-box"><span>НАЧАЛО</span><strong id="online-start-letter">—</strong></div>
+            <div class="letter-box"><span>КОНЕЦ</span><strong id="online-end-letter">—</strong></div>
+          </div>
+          <label>ОТВЕТ <input id="online-answer" type="text" maxlength="40" /></label>
+          <button id="online-submit" class="btn btn-green">ПОДТВЕРДИТЬ</button>
+          <p id="online-message" class="muted"></p>
+          <ul id="online-history" class="history"></ul>
+          <button class="btn btn-light back-home">В меню</button>
+        </div>
+      </section>
+
+      <section id="screen-victory" class="screen">
+        <h2 id="victory-title">ПОБЕДА</h2>
+        <div class="card stack">
+          <p id="victory-summary"></p>
+          <ul id="victory-stats" class="stats"></ul>
+          <ul id="victory-history" class="history"></ul>
+          <button id="play-again" class="btn btn-primary">ИГРАТЬ СНОВА</button>
+          <button class="btn btn-light back-home">В меню</button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

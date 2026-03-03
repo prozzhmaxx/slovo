@@ -1,0 +1,90 @@
+:root {
+  --bg: #f7f9fc;
+  --card: #ffffff;
+  --text: #1f2430;
+  --muted: #6b7280;
+  --green: #22c55e;
+  --red: #ef4444;
+  --primary: #3b82f6;
+  --border: #e5e7eb;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+.app {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.screen {
+  display: none;
+  width: min(720px, 100%);
+  animation: fade .25s ease;
+}
+.screen.active { display: block; }
+.title {
+  text-align: center;
+  font-size: clamp(2.3rem, 10vw, 4rem);
+  margin-bottom: 24px;
+}
+h2 { text-align: center; font-size: clamp(1.5rem, 6vw, 2rem); }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+}
+.stack { display: grid; gap: 14px; }
+label { display: grid; gap: 8px; font-weight: 600; }
+input {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 1rem;
+}
+.btn {
+  border: 0;
+  border-radius: 14px;
+  min-height: 52px;
+  padding: 12px 18px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform .12s ease, filter .2s ease;
+}
+.btn:hover { filter: brightness(.98); }
+.btn:active { transform: translateY(1px); }
+.btn-lg { min-height: 64px; font-size: 1.2rem; }
+.btn-green { background: var(--green); color: #fff; }
+.btn-red { background: var(--red); color: #fff; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-light { background: #fff; border: 1px solid var(--border); }
+.btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.letters { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.letter-box {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  text-align: center;
+}
+.letter-box span { display: block; color: var(--muted); font-size: .85rem; }
+.letter-box strong { font-size: clamp(2rem, 8vw, 3rem); }
+.player-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.score-line { text-align: center; font-size: 1.1rem; font-weight: 700; }
+.muted { color: var(--muted); text-align: center; margin: 0; }
+.history, .stats {
+  margin: 0;
+  padding-left: 20px;
+  color: #374151;
+}
+@keyframes fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
